@@ -24,6 +24,31 @@ app.get("/api/hello", function (req, res) {
   res.json({greeting: 'hello API'});
 });
 
+app.get("/api/:date?", function (req, res) {
+  let dateParam = req.params.date;
+
+  // If no date is provided, return current date
+  if (!dateParam) {
+    let now = new Date();
+    return res.json({ unix: now.getTime(), utc: now.toUTCString() });
+  }
+
+  // Check if dateParam is a number (Unix timestamp)
+  if (!isNaN(dateParam)) {
+    dateParam = parseInt(dateParam);
+  }
+
+  let date = new Date(dateParam);
+
+  // Check if date is invalid
+  if (date.toString() === "Invalid Date") {
+    return res.json({ error: "Invalid Date" });
+  }
+
+  res.json({ unix: date.getTime(), utc: date.toUTCString() });
+});
+
+
 
 
 // Listen on port set in environment variable or default to 3000
